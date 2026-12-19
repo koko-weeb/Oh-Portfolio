@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Humair's Portfolio</title>
+  <meta name="description"
+    content="Portfolio of Humair — freelance web designer, video editor, thumbnail designer, and motion graphics artist. Designing bold interfaces and engineering fast, custom code." />
+  <meta name="author" content="Humair" />
+  <meta name="theme-color" content="#0a100d" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Humair's Portfolio" />
+  <meta property="og:description"
+    content="Designing bold interfaces and engineering fast, custom code, from blank canvas to live deployment." />
+  <meta property="og:url" content="https://humair.example.com" />
+  <meta property="og:site_name" content="The Hello, World Grimoire" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Humair's Portfolio" />
+  <meta name="twitter:description"
+    content="A quiet occult library of custom code, bold interfaces, video editing, thumbnails, and motion graphics." />
+
+  <!-- Inline SVG Favicon (zero extra network requests) -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a100d'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23b9baa3' stroke-width='2'/%3E%3Cpath d='M32 10 L38 26 L54 32 L38 38 L32 54 L26 38 L10 32 L26 26 Z' fill='none' stroke='%23b9baa3' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23a22c29'/%3E%3C/svg%3E" />
+
+  <!-- [Audit #12] Typography: Preload + Swap for Playfair Display & Source Sans 3 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="ai_studio_code.css" />
+  <link rel="stylesheet" href="tour.css" />
+  <noscript>
+    <style>
+      /* Ensure immediate visibility if JS is disabled */
+      .curtain {
+        display: none !important;
+      }
+
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <!-- Skip Navigation Link for Keyboard Accessibility -->
+  <a class="skip-link" href="#main">Skip to the grimoire</a>
+
+  <!-- Page-Load Mirrored Curtain Reveal -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__half curtain__half--left"></div>
+    <div class="curtain__half curtain__half--right"></div>
+    <div class="curtain__seal">
+      <svg viewBox="0 0 80 80" width="56" height="56" aria-hidden="true">
+        <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="1" />
+        <polygon points="40,10 70,40 40,70 10,40" fill="none" stroke="currentColor" stroke-width="1" />
+        <circle cx="40" cy="40" r="4" fill="currentColor" />
+      </svg>
+      <span>Opening the Grimoire</span>
+    </div>
+  </div>
+
+  <!-- Background Dust & Easter Egg Spark Canvas -->
+  <canvas id="grimoire-canvas" class="grimoire-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle 4% SVG Film-Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Cursor (Desktop Fine-Pointer Only) -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Subtle Axial Symmetry Center Hairline -->
+  <div class="center-axis" aria-hidden="true"></div>
+
+  <!-- Symmetric Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container">
+      <nav class="nav-grid" aria-label="Primary Navigation">
+        <a href="#top" class="nav-brand magnetic" aria-label="Portfolio — Back to top">
+          <span class="nav-brand__rune" aria-hidden="true">✦</span>
+          <span class="nav-brand__name">PORTFOLIO</span>
+          <span class="nav-brand__rune" aria-hidden="true">✦</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- =================================================================
+         HERO SECTION — Strictly Mirrored on the Center Axis
+         ================================================================= -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="grid-12 hero__grid">
+          <!-- Left Mirrored Panel: Red panel with Blue vertical label -->
+          <a href="#work-web" class="hero-panel hero-panel--web" data-reveal="left"
+            aria-label="Explore Web Design & Custom Code projects">
+            <span class="hero-panel__corner hero-panel__corner--top" aria-hidden="true">✦</span>
+            <span class="hero-panel__plate">
+              <span class="hero-panel__label">WEB DESIGN</span>
+            </span>
+            <span class="hero-panel__corner hero-panel__corner--bottom" aria-hidden="true">I</span>
+          </a>
+
+          <!-- Central Hero Title + Rotating Occult-Geometric Sigil -->
+          <div class="hero__center" data-reveal="up">
+            <!-- Faint Slow-Rotating Geometric Sigil (Parallax Target) -->
+            <div class="hero__sigil" id="hero-sigil" aria-hidden="true">
+              <svg viewBox="0 0 440 440" width="440" height="440" focusable="false">
+                <g class="sigil-outer">
+                  <circle cx="220" cy="220" r="206" fill="none" stroke="currentColor" stroke-width="0.9" />
+                  <circle cx="220" cy="220" r="194" fill="none" stroke="currentColor" stroke-width="0.6"
+                    stroke-dasharray="3 9" />
+                  <!-- Inscribed Octagram (two rotated squares) -->
+                  <rect x="86" y="86" width="268" height="268" fill="none" stroke="currentColor" stroke-width="0.7" />
+                  <rect x="86" y="86" width="268" height="268" fill="none" stroke="currentColor" stroke-width="0.7"
+                    transform="rotate(45 220 220)" />
+                  <!-- Cardinal diamond pips -->
+                  <polygon points="220,6 225,14 220,22 215,14" fill="currentColor" />
+                  <polygon points="220,418 225,426 220,434 215,426" fill="currentColor" />
+                  <polygon points="6,220 14,215 22,220 14,225" fill="currentColor" />
+                  <polygon points="418,220 426,215 434,220 426,225" fill="currentColor" />
+                </g>
+                <g class="sigil-inner">
+                  <circle cx="220" cy="220" r="134" fill="none" stroke="currentColor" stroke-width="0.75" />
+                  <circle cx="220" cy="220" r="96" fill="none" stroke="currentColor" stroke-width="0.6"
+                    stroke-dasharray="2 6" />
+                  <line x1="220" y1="86" x2="220" y2="354" stroke="currentColor" stroke-width="0.5" />
+                  <line x1="86" y1="220" x2="354" y2="220" stroke="currentColor" stroke-width="0.5" />
+                </g>
+              </svg>
+            </div>
+
+            <p class="hero__eyebrow">Hello, World. (Yes, I wrote this by hand.)</p>
+
+            <h1 id="hero-heading" class="hero__title">
+              <span class="hero__hello">Hello,</span>
+              <span class="hero__world-wrap" id="hero-world-wrap">
+                <span class="hero__world" id="hero-world">World</span><span class="hero__cursor" aria-hidden="true"></span>
+              </span>
+            </h1>
+
+            <p class="hero__tagline" id="hero-tagline">
+              Designing bold interfaces and engineering fast, custom code, from blank canvas to live deployment.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#work" class="btn btn--primary magnetic">Open the Archive</a>
+              <a href="#contact" class="btn btn--ghost magnetic">Commission a Spell</a>
+              <button type="button" id="take-tour-btn" class="btn btn--tour magnetic">Take the Tour</button>
+            </div>
+          </div>
+
+          <!-- Right Mirrored Panel: Blue panel with Red vertical label -->
+          <a href="#work-video" class="hero-panel hero-panel--video" data-reveal="right"
+            aria-label="Explore Video Editing, Thumbnails & Motion Graphics projects">
+            <span class="hero-panel__corner hero-panel__corner--top" aria-hidden="true">✦</span>
+            <span class="hero-panel__plate">
+              <span class="hero-panel__label">VIDEO EDITING</span>
+            </span>
+            <span class="hero-panel__corner hero-panel__corner--bottom" aria-hidden="true">II</span>
+          </a>
+        </div>
+
+        <!-- Playful Scroll Cue -->
+        <div class="hero__scroll-cue" data-reveal="up">
+          <a href="#work" class="scroll-cue">
+            <span class="scroll-cue__text">Scroll, brave traveler</span>
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         WORK SECTION — Mirrored Two-Column Archive
+         Left: Web Projects | Right: Video, Thumbnails & Motion
+         ================================================================= -->
+    <section id="work" class="section work-section" aria-labelledby="work-heading">
+      <div class="container">
+        <header class="section-header" data-reveal="up">
+          <p class="section-label">
+            <span class="runic-divider" aria-hidden="true">✦ ◈ ✦</span>
+            Selected Works
+            <span class="runic-divider" aria-hidden="true">✦ ◈ ✦</span>
+          </p>
+          <h2 id="work-heading" class="section-title">Two Disciplines, One Axis</h2>
+          <p class="section-subtitle">
+            Structured code on the left; kinetic cuts, thumbnails, and motion on the right. Hover any folio to test its
+            enchantment.
+          </p>
+        </header>
+
+        <div class="grid-12 work-grid">
+          <!-- Left Column: Web Design & Engineering -->
+          <div id="work-web" class="work-col work-col--web" data-reveal="left">
+            <div class="work-col__header">
+              <span class="work-col__index">Tome I</span>
+              <h3 class="work-col__title">Web Design &amp; Code</h3>
+              <span class="work-col__swatch work-col__swatch--red" aria-hidden="true"></span>
+            </div>
+            <!-- Populated cleanly from PROJECTS array in script.js -->
+            <div id="web-projects" class="project-list" aria-live="polite"></div>
+          </div>
+
+          <!-- Right Column: Video, Thumbnails & Motion Graphics -->
+          <div id="work-video" class="work-col work-col--video" data-reveal="right">
+            <div class="work-col__header">
+              <span class="work-col__index">Tome II</span>
+              <h3 class="work-col__title">Video, Thumbnails &amp; Motion</h3>
+              <span class="work-col__swatch work-col__swatch--blue" aria-hidden="true"></span>
+            </div>
+            <!-- Populated cleanly from PROJECTS array in script.js -->
+            <div id="video-projects" class="project-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ABOUT SECTION — Centered, Editorial, Symmetrical
+         ================================================================= -->
+    <section id="about" class="section about-section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="grid-12">
+          <div class="centered-span" data-reveal="up">
+            <header class="section-header">
+              <p class="section-label">
+                <span class="runic-divider" aria-hidden="true">✦ ◈ ✦</span>
+                About the Librarian
+                <span class="runic-divider" aria-hidden="true">✦ ◈ ✦</span>
+              </p>
+              <h2 id="about-heading" class="section-title">A Friendly Coder With a Timeline Habit</h2>
+            </header>
+
+            <div class="about__prose">
+              <p>
+                I’m <strong>Humair</strong> — an independent web designer, video editor, thumbnail designer, and motion
+                graphics artist. I believe great digital work sits at the intersection of <em>quiet precision</em> and
+                <em>unmistakable rhythm</em>.
+              </p>
+              <p>
+                On one desk, I architect lean, responsive websites from scratch — zero bloated templates, crisp
+                typography, and tactile interactions. On the other, I cut retention-driven stories, craft thumb-stopping
+                thumbnails, and animate kinetic graphics that hold attention from the very first frame.
+              </p>
+            </div>
+
+            <!-- Mirrored Two-Column Craft Ledger -->
+            <div class="ledger" aria-label="Capabilities and Tools">
+              <div class="ledger__col ledger__col--web" data-reveal="left">
+                <h3 class="ledger__heading">Web &amp; Interface</h3>
+                <ul class="ledger__list">
+                  <li>Custom HTML, CSS &amp; Vanilla JS</li>
+                  <li>Swiss-Grid UI &amp; Design Systems</li>
+                  <li>Micro-Interactions &amp; 60fps Motion</li>
+                  <li>Performance &amp; Accessibility Audits</li>
+                </ul>
+              </div>
+
+              <div class="ledger__divider" aria-hidden="true">◈</div>
+
+              <div class="ledger__col ledger__col--video" data-reveal="right">
+                <h3 class="ledger__heading">Video &amp; Motion</h3>
+                <ul class="ledger__list">
+                  <li>Long-Form &amp; Documentary Editing</li>
+                  <li>High-CTR Thumbnail Art Direction</li>
+                  <li>2D Motion Graphics &amp; Title Design</li>
+                  <li>Sound Design, Pacing &amp; Color</li>
+                </ul>
+              </div>
+            </div>
+
+            <p class="about__footnote">No spells were harmed in making this site.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CONTACT SECTION — Centered Call to Action + Social Links
+         ================================================================= -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="grid-12">
+          <div class="centered-span contact-card" data-reveal="up">
+            <header class="section-header">
+              <p class="section-label">
+                <span class="runic-divider" aria-hidden="true">✦ ◈ ✦</span>
+                Summon Me
+                <span class="runic-divider" aria-hidden="true">✦ ◈ ✦</span>
+              </p>
+              <h2 id="contact-heading" class="section-title">Have a Project Worth Building?</h2>
+              <p class="section-subtitle">
+                Whether you need a custom-coded website, a razor-sharp edit, or thumbnails that earn the click — send a
+                note and let’s make something memorable.
+              </p>
+            </header>
+
+            <div class="contact__cta-row">
+              <a href="mailto:catchimark@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Hello%2C%20Humair"
+                class="btn btn--primary btn--large magnetic">
+                Send an Email
+              </a>
+              <button type="button" id="copy-email-btn" class="btn btn--ghost btn--large magnetic"
+                data-email="catchimark@gmail.com">
+                Copy Address
+              </button>
+            </div>
+
+            <ul class="social-links" aria-label="Social Media Links">
+              <li>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                  class="social-link magnetic">GitHub</a>
+              </li>
+              <li aria-hidden="true" class="social-sep">✦</li>
+              <li>
+                <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer"
+                  class="social-link magnetic">YouTube</a>
+              </li>
+              <li aria-hidden="true" class="social-sep">✦</li>
+              <li>
+                <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="social-link magnetic">X /
+                  Twitter</a>
+              </li>
+              <li aria-hidden="true" class="social-sep">✦</li>
+              <li>
+                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+                  class="social-link magnetic">Instagram</a>
+              </li>
+              <li aria-hidden="true" class="social-sep">✦</li>
+              <li>
+                <a href="https://behance.net/" target="_blank" rel="noopener noreferrer"
+                  class="social-link magnetic">Behance</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       FOOTER — Friendly 404-Style Ending
+       ================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__code" aria-hidden="true">✦ 404 — END OF PARCHMENT ✦</p>
+        <p class="footer__message">You've reached the end of the scroll.</p>
+        <p class="footer__hint">
+          Psst: curious minds who whisper a classic magic word on their keyboard may discover a secret.
+        </p>
+        <a href="#top" class="footer__back magnetic" id="back-to-top">Return to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Project Folio Inspection Modal -->
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog">
+      <button type="button" id="modal-close" class="modal__close magnetic" aria-label="Close project folio">
+        ✕
+      </button>
+      <div id="modal-content" class="modal__content"></div>
+    </div>
+  </div>
+
+  <!-- Ambient Audio Player & Tracklist Menu -->
+  <aside class="audio-dock" id="audio-dock" aria-label="Ambient soundtrack player">
+    <div
+      class="audio-menu"
+      id="audio-menu"
+      role="region"
+      aria-label="Soundtrack playlist"
+      hidden
+    >
+      <div class="audio-menu__header">
+        <span class="audio-menu__eyebrow">✦ SOUNDTRACK GRIMOIRE</span>
+        <div class="audio-menu__header-actions">
+          <button
+            type="button"
+            class="audio-explicit-switch"
+            id="audio-explicit-toggle"
+            role="switch"
+            aria-checked="true"
+            aria-label="Allow explicit songs"
+            title="Toggle explicit songs"
+          >
+            <span class="audio-explicit-switch__label">Explicit</span>
+            <span class="audio-explicit-switch__pill" aria-hidden="true"></span>
+          </button>
+          <button
+            type="button"
+            class="audio-menu__close"
+            id="audio-menu-close"
+            aria-label="Close track menu"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <ul class="audio-menu__list" id="audio-track-list" role="listbox" aria-label="Tracks"></ul>
+      <div class="audio-menu__footer">
+        <label class="audio-volume" for="audio-volume">
+          <span class="audio-volume__label">Vol</span>
+          <input
+            type="range"
+            id="audio-volume"
+            class="audio-volume__slider"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.4"
+            aria-label="Audio volume"
+          />
+        </label>
+        <span class="audio-menu__time" id="audio-time">0:00 / 0:00</span>
+      </div>
+    </div>
+
+    <div class="audio-bar">
+      <div class="audio-bar__cover" id="audio-bar-cover" aria-hidden="true"></div>
+
+      <button
+        type="button"
+        class="audio-bar__btn audio-bar__btn--play magnetic"
+        id="audio-play"
+        aria-label="Play music"
+        aria-pressed="false"
+      >
+        <span class="audio-bar__icon" id="audio-play-icon" aria-hidden="true">▶</span>
+      </button>
+
+      <div class="audio-bar__info">
+        <div class="audio-bar__title-row">
+          <span class="audio-eq" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="audio-bar__title" id="audio-track-title">Loading…</span>
+        </div>
+        <div class="audio-bar__meta-row">
+          <span class="audio-bar__mood" id="audio-track-mood">Playlist</span>
+          <div class="audio-bar__progress" aria-hidden="true">
+            <div class="audio-bar__progress-fill" id="audio-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="audio-bar__controls">
+        <button
+          type="button"
+          class="audio-bar__btn"
+          id="audio-prev"
+          aria-label="Previous track"
+          title="Previous track"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          class="audio-bar__btn"
+          id="audio-next"
+          aria-label="Next track"
+          title="Next track"
+        >
+          ›
+        </button>
+        <button
+          type="button"
+          class="audio-bar__btn audio-bar__btn--menu"
+          id="audio-menu-toggle"
+          aria-expanded="false"
+          aria-controls="audio-menu"
+          aria-label="Open track menu"
+          title="Track menu"
+        >
+          ☰
+        </button>
+        <button
+          type="button"
+          class="audio-bar__btn audio-bar__btn--shrink"
+          id="audio-shrink-toggle"
+          aria-label="Shrink music player"
+          title="Shrink player"
+        >
+          −
+        </button>
+      </div>
+    </div>
+
+    <audio id="bg-audio" preload="auto"></audio>
+  </aside>
+
+  <!-- Live Announcement Toast (Easter Egg & Copy Feedback) -->
+  <div id="grimoire-toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js" defer></script>
+  <script src="ai_studio_code.js" defer></script>
+  <script src="tour.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,1348 @@
+/* ==========================================================================
+   THE HELLO, WORLD GRIMOIRE — Interactive Guided Tour Styles (tour.css)
+   Vanilla CSS | Responsive | Respects prefers-reduced-motion
+   ========================================================================== */
+
+:root {
+  --tour-accent: #a22c29;
+  --tour-highlight: #d6b36a;
+  --tour-bg: rgba(10, 16, 13, 0.94);
+  --tour-border: rgba(185, 186, 163, 0.32);
+  --tour-text: #b9baa3;
+  --tour-cursor-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tour-cursor-dur: 0.72s;
+}
+
+/* Style Themes */
+body[data-tour-style="simple"] {
+  --tour-accent: #b9baa3;
+  --tour-highlight: #d6d5c9;
+  --tour-cursor-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --tour-cursor-dur: 0.48s;
+}
+
+body[data-tour-style="corporate"] {
+  --tour-accent: #1b4965;
+  --tour-highlight: #5fa8d3;
+  --tour-cursor-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --tour-cursor-dur: 0.78s;
+}
+
+body[data-tour-style="whimsical"] {
+  --tour-accent: #a22c29;
+  --tour-highlight: #e09f3e;
+  --tour-cursor-ease: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --tour-cursor-dur: 0.68s;
+}
+
+body[data-tour-style="surprise"] {
+  --tour-accent: #a22c29;
+  --tour-highlight: #ff6b6b;
+  --tour-cursor-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --tour-cursor-dur: 0.82s;
+}
+
+/* ==========================================================================
+   1. "Take the Tour" Hero Button Accent
+   ========================================================================== */
+.btn--tour {
+  border-color: rgba(185, 186, 163, 0.55);
+  background: rgba(162, 44, 41, 0.16);
+  color: var(--parchment, #b9baa3);
+}
+
+.btn--tour:hover,
+.btn--tour:focus-visible {
+  background: var(--crimson, #a22c29);
+  border-color: var(--crimson, #a22c29);
+  color: var(--parchment, #b9baa3);
+}
+
+/* ==========================================================================
+   2. Setup Modal (Pre-Tour Configuration)
+   ========================================================================== */
+.tour-setup[hidden] {
+  display: none;
+}
+
+.tour-setup {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-tour-setup, 9700); /* [Audit #1] */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.tour-setup__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 10, 8, 0.88);
+}
+
+.tour-setup__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  max-height: 90vh;
+  max-height: 90dvh; /* [Audit #2] */
+  overflow-y: auto;
+  padding: 28px;
+  background: var(--ink, #0a100d);
+  border: 1px solid var(--tour-border);
+  color: var(--tour-text);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
+}
+
+.tour-setup__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.tour-setup__eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a22c29;
+}
+
+.tour-setup__title {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.tour-setup__close {
+  background: transparent;
+  border: 1px solid rgba(185, 186, 163, 0.28);
+  color: var(--tour-text);
+  width: 34px;
+  height: 34px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tour-setup__close:hover,
+.tour-setup__close:focus-visible {
+  background: var(--tour-text);
+  color: #0a100d;
+}
+
+.tour-setup__group {
+  margin-bottom: 20px;
+}
+
+.tour-setup__label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(185, 186, 163, 0.85);
+}
+
+.tour-style-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tour-style-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  text-align: left;
+  background: rgba(185, 186, 163, 0.04);
+  border: 1px solid rgba(185, 186, 163, 0.22);
+  color: var(--tour-text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tour-style-card:hover,
+.tour-style-card:focus-visible {
+  border-color: rgba(185, 186, 163, 0.55);
+  background: rgba(185, 186, 163, 0.08);
+}
+
+.tour-style-card.is-selected {
+  border-color: #a22c29;
+  background: rgba(162, 44, 41, 0.2);
+}
+
+.tour-style-card__name {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.tour-style-card__desc {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: rgba(185, 186, 163, 0.78);
+}
+
+.tour-setup__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.tour-select {
+  flex: 1;
+  min-width: 190px;
+  padding: 9px 12px;
+  background: #111915;
+  border: 1px solid rgba(185, 186, 163, 0.28);
+  color: var(--tour-text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.tour-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px dashed rgba(185, 186, 163, 0.4);
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: var(--tour-text);
+}
+
+.tour-upload-btn input {
+  display: none;
+}
+
+.tour-upload-name {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: rgba(185, 186, 163, 0.75);
+}
+
+.tour-setup__toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.tour-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.tour-check input {
+  accent-color: #a22c29;
+  cursor: pointer;
+}
+
+.tour-volume-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.tour-volume-wrap input {
+  width: 110px;
+  accent-color: #a22c29;
+  cursor: pointer;
+}
+
+.tour-setup__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(185, 186, 163, 0.16);
+}
+
+/* ==========================================================================
+   3. Fake Animated Cursor (Desktop Fine Pointer Only)
+   ========================================================================== */
+.tour-cursor[hidden] {
+  display: none;
+}
+
+.tour-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9850;
+  pointer-events: none;
+  transform: translate3d(-120px, -120px, 0);
+  will-change: transform;
+}
+
+.tour-cursor__pointer {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  transform-origin: 4px 2px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+  transition: transform 0.16s ease, filter 0.2s ease;
+}
+
+.tour-cursor__pointer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tour-cursor__tag {
+  position: absolute;
+  top: 22px;
+  left: 16px;
+  padding: 2px 7px;
+  background: var(--tour-accent);
+  color: #f4f3ee;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tour-cursor__ripple {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--tour-highlight);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+
+/* Style-specific pointer looks */
+.tour-cursor--corporate .tour-cursor__pointer {
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55));
+}
+
+.tour-cursor--whimsical .tour-cursor__pointer {
+  filter: drop-shadow(0 6px 14px rgba(224, 159, 62, 0.45));
+}
+
+.tour-cursor--surprise .tour-cursor__pointer {
+  filter: drop-shadow(0 0 8px rgba(255, 107, 107, 0.25));
+}
+
+/* Click variants */
+.tour-cursor.is-clicking--quiet .tour-cursor__ripple {
+  border-width: 1.5px;
+  animation: tour-click-ripple-quiet 0.42s ease-out forwards;
+}
+
+.tour-cursor.is-clicking--quiet .tour-cursor__pointer {
+  transform: scale(0.92);
+}
+
+.tour-cursor.is-clicking--ring .tour-cursor__ripple {
+  border-width: 1px;
+  animation: tour-click-ripple-ring 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tour-cursor.is-clicking--confetti .tour-cursor__ripple {
+  animation: tour-click-ripple 0.55s ease-out forwards;
+}
+
+.tour-cursor.is-clicking--confetti .tour-cursor__pointer {
+  animation: tour-click-bounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tour-cursor.is-clicking--shake .tour-cursor__ripple {
+  animation: tour-click-ripple 0.5s ease-out forwards;
+}
+
+.tour-cursor.is-clicking--shake .tour-cursor__pointer {
+  animation: tour-click-oops-shake 0.32s ease-in-out;
+}
+
+/* Content reaction classes (Whimsical) */
+.tour-cursor.is-wiggling .tour-cursor__pointer {
+  animation: tour-cursor-wiggle 0.48s ease-in-out;
+}
+
+.tour-cursor.is-spinning .tour-cursor__pointer {
+  animation: tour-cursor-spin 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.tour-cursor.is-rogue .tour-cursor__pointer {
+  filter: drop-shadow(0 0 12px rgba(255, 107, 107, 0.9));
+}
+
+.tour-cursor.is-rogue .tour-cursor__tag {
+  background: #ff4757;
+  animation: tour-rogue-pulse 0.35s ease-in-out infinite alternate;
+}
+
+/* Cursor Trail & Confetti Spark Particles */
+.tour-cursor-trail,
+.tour-cursor-spark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9845;
+  will-change: transform, opacity;
+}
+
+.tour-cursor-trail--thin {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tour-highlight);
+  opacity: 0.55;
+  animation: tour-trail-fade 0.36s ease-out forwards;
+}
+
+.tour-cursor-trail--sparkle {
+  width: 7px;
+  height: 7px;
+  background: var(--tour-highlight);
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  opacity: 0.85;
+  animation: tour-sparkle-fade 0.52s ease-out forwards;
+}
+
+.tour-cursor-trail--glow {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 107, 0.75), rgba(255, 107, 107, 0));
+  opacity: 0.75;
+  animation: tour-trail-fade 0.48s ease-out forwards;
+}
+
+.tour-cursor-spark {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  animation: tour-spark-burst 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tour-rogue-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes tour-click-ripple {
+  0% { opacity: 0.95; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+
+@keyframes tour-click-ripple-quiet {
+  0% { opacity: 0.6; transform: scale(0.45); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes tour-click-ripple-ring {
+  0% { opacity: 0.9; transform: scale(0.5); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+@keyframes tour-click-bounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.76); }
+  70% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+@keyframes tour-click-oops-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px) rotate(-6deg); }
+  55% { transform: translateX(4px) rotate(6deg); }
+  80% { transform: translateX(-2px) rotate(-2deg); }
+}
+
+@keyframes tour-cursor-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-6deg); }
+}
+
+@keyframes tour-cursor-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(190deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes tour-trail-fade {
+  0% { opacity: 0.65; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.2); }
+}
+
+@keyframes tour-sparkle-fade {
+  0% { opacity: 0.9; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0.2) rotate(90deg); }
+}
+
+@keyframes tour-spark-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx, 18px), var(--sy, -18px), 0) scale(0.2) rotate(160deg);
+  }
+}
+
+/* ==========================================================================
+   4. Editorial Highlight System (1. Focus-Lighting, 2. Hairline Underline, 3. Circle)
+   ========================================================================== */
+
+/* [1] Focus-Lighting: keep characters bright (no dip), fast 120ms highlight */
+.tour-focus-word {
+  opacity: 0.82;
+  transition: color 120ms ease-out, opacity 120ms ease-out;
+}
+
+.tour-focus-word.is-read {
+  opacity: 0.92;
+}
+
+.tour-focus-word.is-lit {
+  opacity: 1;
+  color: var(--tour-highlight, #e6e5dc);
+}
+
+/* [4] Surprise rogue moment: brief word flicker/misalign */
+.tour-focus-word.is-rogue-flicker {
+  opacity: 0.55;
+  color: var(--tour-accent, #a22c29);
+}
+
+.tour-focus-container.is-exiting .tour-focus-word:not(.is-lit) {
+  opacity: 1;
+  color: inherit;
+  transition: opacity 180ms ease-out, color 180ms ease-out;
+}
+
+.tour-element-highlighted {
+  background-color: rgba(214, 179, 106, 0.06);
+  box-shadow: 0 0 0 1px rgba(214, 179, 106, 0.45);
+  transition: box-shadow 220ms ease, background-color 220ms ease;
+}
+
+/* [2] Hairline Underline SVG Overlay */
+.tour-mark-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9695;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.tour-mark-svg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.tour-hairline-path {
+  fill: none;
+  stroke-linecap: round;
+  transition: opacity 400ms ease-out;
+}
+
+.tour-mark-svg.is-exiting .tour-hairline-path {
+  opacity: 0 !important;
+}
+
+/* ?markdemo=1 Review Overlay */
+.tour-mark-demo {
+  position: fixed;
+  inset: 0;
+  z-index: 9900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 10, 8, 0.9);
+}
+
+.tour-mark-demo[hidden] {
+  display: none;
+}
+
+.tour-mark-demo__dialog {
+  width: min(760px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--ink, #0a100d);
+  border: 1px solid var(--tour-border);
+  color: var(--tour-text);
+}
+
+.tour-mark-demo__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.tour-mark-demo__card {
+  padding: 20px;
+  border: 1px solid rgba(185, 186, 163, 0.25);
+  line-height: 1.85;
+}
+
+.tour-mark-demo__card--dark {
+  background: #0a100d;
+  color: #e6e5dc;
+}
+
+.tour-mark-demo__card--light {
+  background: #e6e5dc;
+  color: #0a100d;
+}
+
+@media (max-width: 640px) {
+  .tour-mark-demo__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   5. Compact Tour Control Bar (HUD) & Bottom-Middle Subtitles
+   ========================================================================== */
+.tour-hud[hidden],
+.tour-subtitles[hidden] {
+  display: none;
+}
+
+/* Hide main audio dock during active tour so floating panels never overlap */
+body.is-tour-active .audio-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.tour-hud {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: var(--z-tour-hud, 9750); /* [Audit #1] */
+  width: auto;
+  max-width: calc(100vw - 32px);
+  padding: 7px 10px;
+  background: var(--tour-bg);
+  border: 1px solid rgba(185, 186, 163, 0.2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  color: var(--tour-text);
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.tour-hud__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.tour-hud__chapter {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tour-highlight);
+  white-space: nowrap;
+}
+
+.tour-hud__status {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(185, 186, 163, 0.8); /* [Audit #12] WCAG AA contrast */
+}
+
+.tour-hud__progress {
+  width: 100%;
+  height: 2px;
+  margin-bottom: 7px;
+  background: rgba(185, 186, 163, 0.14);
+  overflow: hidden;
+}
+
+.tour-hud__progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--tour-highlight);
+  transition: width 0.35s ease;
+}
+
+.tour-hud__controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tour-hud__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  background: transparent;
+  border: 1px solid rgba(185, 186, 163, 0.18);
+  color: var(--tour-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.tour-hud__btn:hover,
+.tour-hud__btn:focus-visible {
+  background: var(--tour-text);
+  border-color: var(--tour-text);
+  color: #0a100d;
+}
+
+.tour-hud__btn--exit {
+  border-color: rgba(162, 44, 41, 0.5);
+}
+
+.tour-hud__btn--active {
+  border-color: var(--tour-highlight);
+  color: var(--tour-highlight);
+}
+
+.tour-hud__btn.is-off {
+  opacity: 0.45;
+}
+
+.tour-hud__volume {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 52px;
+  height: 2px;
+  background: rgba(185, 186, 163, 0.24);
+  cursor: pointer;
+}
+
+/* [Audit #8] Visible focus ring on range slider */
+.tour-hud__volume:focus-visible {
+  outline: 2px solid var(--tour-highlight);
+  outline-offset: 4px;
+}
+
+.tour-hud__volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tour-highlight);
+  cursor: pointer;
+}
+
+.tour-hud__volume::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tour-highlight);
+  cursor: pointer;
+}
+
+/* [Fix #5] Bottom-Middle Spoken Subtitles — always centered, never clipped */
+.tour-subtitles {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: var(--z-subtitles, 9740);
+  width: min(720px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  padding: 10px 16px;
+  background: rgba(10, 16, 13, 0.94);
+  border: 1px solid rgba(185, 186, 163, 0.18);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-height: 620px) {
+  body.is-tour-active .tour-subtitles {
+    bottom: auto;
+    top: 14px;
+  }
+}
+
+.tour-subtitles__text {
+  margin: 0;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: clamp(0.88rem, 1.15vw, 1.05rem);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color: rgba(230, 229, 220, 0.72); /* [Audit #12] WCAG AA contrast */
+}
+
+.tour-word {
+  display: inline-block;
+  margin-right: 0.28em;
+  transition: color 0.14s ease, text-shadow 0.14s ease, transform 0.14s ease;
+}
+
+.tour-word.is-spoken {
+  color: var(--tour-highlight, #e6e5dc);
+}
+
+.tour-word.is-current {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--tour-highlight);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+/* ==========================================================================
+   6. Responsive & Reduced Motion
+   ========================================================================== */
+@media (max-width: 768px), (pointer: coarse) {
+  .tour-cursor,
+  .tour-cursor-trail,
+  .tour-cursor-spark {
+    display: none !important;
+  }
+
+  .tour-hud {
+    top: 12px;
+    right: 12px;
+    background: rgba(10, 16, 13, 0.96);
+  }
+
+  .tour-subtitles {
+    width: min(720px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    max-height: 30dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 10px 14px;
+    background: rgba(10, 16, 13, 0.96);
+  }
+
+  .tour-subtitles::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tour-subtitles__text {
+    font-size: 0.9rem;
+    line-height: 1.48;
+  }
+
+  .tour-style-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-cursor {
+    display: none !important;
+  }
+
+  .tour-focus-word,
+  .tour-hairline-path {
+    transition: opacity 150ms ease !important;
+  }
+
+  .tour-hud__progress-fill {
+    transition: none;
+  }
+
+  .tour-blur-overlay,
+  .tour-budget-toast {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* [Audit #14] Prevent floating badges from overlapping subtitles during active tour */
+body.is-tour-active .tour-secrets-badge,
+body.is-tour-active .tour-completed-sticker {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* [Audit #6] Minimum 44px touch targets on coarse-pointer devices */
+@media (pointer: coarse) {
+  .tour-hud__btn,
+  .tour-chapter-dot,
+  .tour-pill-btn,
+  .tour-budget-toast__close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ==========================================================================
+   7. Tour Extensions (Features 1-16 & No-Voiceover Fallback)
+   ========================================================================== */
+
+/* [Fallback] Missing voice-over bottom-right slide-in toast */
+.tour-budget-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  z-index: 9820;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(340px, calc(100vw - 32px));
+  padding: 10px 12px;
+  background: rgba(10, 16, 13, 0.96);
+  border: 1px solid rgba(214, 179, 106, 0.45);
+  color: var(--tour-text);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+  transform: translateY(16px);
+  opacity: 0;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+}
+
+.tour-budget-toast.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.tour-budget-toast[hidden] {
+  display: none;
+}
+
+.tour-budget-toast__close {
+  background: transparent;
+  border: 1px solid rgba(185, 186, 163, 0.24);
+  color: var(--tour-text);
+  width: 22px;
+  height: 22px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* [Feature 1] Clickable Chapter Progress Dots */
+.tour-hud__chapters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+
+.tour-chapter-dot {
+  padding: 2px 6px;
+  border: 1px solid rgba(185, 186, 163, 0.22);
+  background: transparent;
+  color: rgba(185, 186, 163, 0.68);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.tour-chapter-dot:hover,
+.tour-chapter-dot:focus-visible {
+  border-color: var(--tour-highlight);
+  color: var(--tour-text);
+}
+
+.tour-chapter-dot.is-active {
+  background: var(--tour-accent);
+  border-color: var(--tour-highlight);
+  color: #f4f3ee;
+}
+
+.tour-chapter-dot.is-done {
+  border-color: rgba(214, 179, 106, 0.45);
+  color: var(--tour-highlight);
+}
+
+/* [Feature 3, 6, 9, 10] Setup Modal Extensions */
+.tour-resume-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background: rgba(214, 179, 106, 0.08);
+  border: 1px solid rgba(214, 179, 106, 0.35);
+  font-size: 0.82rem;
+}
+
+.tour-resume-banner[hidden] {
+  display: none;
+}
+
+.tour-resume-banner__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.tour-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tour-pill-btn {
+  padding: 6px 11px;
+  border: 1px solid rgba(185, 186, 163, 0.25);
+  background: rgba(185, 186, 163, 0.04);
+  color: var(--tour-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.tour-pill-btn:hover,
+.tour-pill-btn:focus-visible {
+  border-color: rgba(185, 186, 163, 0.6);
+}
+
+.tour-pill-btn.is-selected {
+  border-color: var(--tour-highlight);
+  background: rgba(162, 44, 41, 0.24);
+  color: #f4f3ee;
+}
+
+/* [Feature 4] Keyboard Shortcuts Popover */
+.tour-shortcuts-pop {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: rgba(6, 10, 8, 0.96);
+  border: 1px solid rgba(185, 186, 163, 0.22);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: rgba(185, 186, 163, 0.9);
+}
+
+.tour-shortcuts-pop[hidden] {
+  display: none;
+}
+
+.tour-shortcuts-pop kbd {
+  padding: 1px 4px;
+  border: 1px solid rgba(185, 186, 163, 0.35);
+  font-family: inherit;
+  font-size: 0.66rem;
+  color: var(--tour-highlight);
+}
+
+/* [2] Blur overlay disabled (all blur removed; focus audio via focus.js) */
+.tour-blur-overlay {
+  display: none !important;
+  pointer-events: none;
+}
+
+.browse-focus-item {
+  transition: opacity 160ms ease;
+}
+
+.browse-focus-item.is-browse-soft {
+  filter: none;
+  opacity: var(--browse-dim-opacity, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browse-focus-item {
+    transition: opacity 150ms ease !important;
+  }
+}
+
+/* [Feature 2 & 11] End-of-Tour CTA Card */
+.tour-end-card[hidden] {
+  display: none;
+}
+
+.tour-end-card {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 10, 8, 0.84);
+}
+
+.tour-end-card__dialog {
+  width: min(520px, 100%);
+  padding: 26px;
+  background: #0a100d;
+  border: 1px solid var(--tour-border);
+  color: var(--tour-text);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
+}
+
+.tour-end-card__badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 9px;
+  border: 1px solid var(--tour-highlight);
+  color: var(--tour-highlight);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tour-end-card__title {
+  margin: 0 0 8px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.55rem;
+}
+
+.tour-end-card__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+
+.tour-end-card__step {
+  padding: 10px;
+  border: 1px solid rgba(185, 186, 163, 0.18);
+  background: rgba(185, 186, 163, 0.03);
+  font-size: 0.78rem;
+}
+
+.tour-end-card__step strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--tour-highlight);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tour-end-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* [Feature 12] Behind-the-Scenes Before/After Slider */
+.tour-bts[hidden] {
+  display: none;
+}
+
+.tour-bts {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9760;
+  width: min(500px, calc(100vw - 28px));
+  padding: 14px;
+  background: rgba(10, 16, 13, 0.96);
+  border: 1px solid var(--tour-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+  color: var(--tour-text);
+}
+
+.tour-bts__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tour-highlight);
+}
+
+.tour-bts__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(185, 186, 163, 0.22);
+  background: #111915;
+  user-select: none;
+  touch-action: none;
+}
+
+.tour-bts__layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tour-bts__layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tour-bts__layer--before {
+  clip-path: inset(0 50% 0 0);
+}
+
+.tour-bts__fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tour-bts__fallback--raw {
+  background: repeating-linear-gradient(45deg, #121714, #121714 10px, #19211c 10px, #19211c 20px);
+  color: rgba(185, 186, 163, 0.72);
+}
+
+.tour-bts__fallback--final {
+  background: radial-gradient(circle at 30% 30%, rgba(162, 44, 41, 0.55), #0a100d 72%);
+  color: #f4f3ee;
+}
+
+.tour-bts__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--tour-highlight);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tour-bts__handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0a100d;
+  border: 2px solid var(--tour-highlight);
+  color: var(--tour-highlight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+
+.tour-bts__range {
+  width: 100%;
+  margin-top: 10px;
+  accent-color: var(--tour-highlight);
+  cursor: ew-resize;
+}
+
+/* [Feature 13] Easter Egg Counter & Hover Sparkle */
+.tour-secrets-badge {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9380;
+  padding: 5px 10px;
+  background: rgba(10, 16, 13, 0.9);
+  border: 1px solid rgba(185, 186, 163, 0.26);
+  color: var(--tour-text);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tour-secrets-badge[hidden] {
+  display: none;
+}
+
+/* [Feature 15] "You Finished the Tour" Sticker */
+.tour-completed-sticker {
+  position: fixed;
+  left: 16px;
+  bottom: 50px;
+  z-index: 9380;
+  padding: 6px 11px;
+  background: rgba(162, 44, 41, 0.2);
+  border: 1px solid rgba(214, 179, 106, 0.55);
+  color: var(--tour-highlight);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tour-completed-sticker[hidden] {
+  display: none;
+}
+
+/* [Feature 14] Chaos Style Glitch Highlight */
+body[data-tour-style="chaos"] {
+  --tour-accent: #ff2e63;
+  --tour-highlight: #08d9d6;
+}
+
+@keyframes tour-chaos-glitch {
+  0% { transform: translate(0, 0); outline-color: #08d9d6; }
+  50% { transform: translate(2px, -1px); outline-color: #ff2e63; }
+  100% { transform: translate(-1px, 1px); outline-color: #08d9d6; }
+}
+
+@media (max-width: 600px) {
+  .tour-end-card__steps {
+    grid-template-columns: 1fr;
+  }
+}
